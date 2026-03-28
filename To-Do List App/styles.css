@@ -1,0 +1,125 @@
+<style>
+/* RESET + CENTER FIX */
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #000000);
+  background-size: 400% 400%;
+  animation: gradientMove 12s ease infinite;
+
+  font-family: sans-serif;
+}
+
+/* ANIMATED BG */
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* GLOW EFFECT */
+body::before,
+body::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  filter: blur(120px);
+}
+
+body::before {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(255,0,150,0.4), transparent);
+  top: -100px;
+  left: -100px;
+}
+
+body::after {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(0,200,255,0.4), transparent);
+  bottom: -100px;
+  right: -100px;
+}
+
+/* CARD */
+#card {
+  position: relative;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 20px;
+  padding: 30px;
+  width: 350px;
+  transition: all 0.4s ease;
+}
+
+#card:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 60px rgba(255,165,0,0.3);
+}
+
+/* INPUTS */
+input, select {
+  border: none;
+  outline: none;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+input:focus, select:focus {
+  box-shadow: 0 0 0 2px rgba(255,165,0,0.5);
+}
+
+/* BUTTON */
+button {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+/* FILTER */
+.filter-btn {
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.1);
+}
+
+.filter-btn.active {
+  background: orange;
+  color: white;
+}
+
+/* TASK ITEM */
+li {
+  transition: all 0.3s ease;
+}
+
+li:hover {
+  transform: translateY(-3px);
+}
+
+/* FLOAT ANIMATION */
+#card {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+</style>

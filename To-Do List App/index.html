@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ultra To-Do App</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+  <style>
+    /* 🌌 Animated Gradient */
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    body {
+      background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #000000);
+      background-size: 400% 400%;
+      animation: gradientMove 12s ease infinite;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    /* 💫 Glow Effects */
+    body::before {
+      content: "";
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(255,0,150,0.4), transparent);
+      top: -100px;
+      left: -100px;
+      filter: blur(120px);
+      z-index: 0;
+    }
+
+    body::after {
+      content: "";
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(0,200,255,0.4), transparent);
+      bottom: -100px;
+      right: -100px;
+      filter: blur(120px);
+      z-index: 0;
+    }
+
+    /* 🎯 Filter Buttons */
+    .filter-btn {
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+    }
+
+    .filter-btn:hover {
+      background: rgba(255,165,0,0.3);
+      transform: scale(1.05);
+    }
+
+    /* 💎 Card Glow */
+    #card {
+      position: relative;
+      z-index: 10;
+    }
+
+    #card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 60px rgba(255,165,0,0.3);
+      transition: 0.4s;
+    }
+  </style>
+</head>
+
+<body id="body"
+class="flex items-center justify-center min-h-screen text-white transition-all duration-500">
+
+  <!-- CARD -->
+  <div id="card"
+    class="bg-white/10 backdrop-blur-2xl p-8 rounded-2xl w-full max-w-md shadow-2xl border border-white/20 transition-all duration-500">
+
+    <!-- HEADER -->
+    <div class="flex justify-between items-center mb-6">
+      <h1 class="text-3xl font-bold">✨ To-Do</h1>
+      <button onclick="toggleTheme()" id="themeBtn"
+        class="bg-white/20 px-3 py-1 rounded-lg">
+        🌙
+      </button>
+    </div>
+
+    <!-- INPUT -->
+    <div class="flex flex-col gap-3 mb-4">
+
+      <div class="flex gap-2">
+        <select id="prioritySelect" class="flex-1 p-2 rounded-lg text-black">
+          <option>🔥 High</option>
+          <option>⚡ Medium</option>
+          <option>🌿 Low</option>
+        </select>
+
+        <input type="date" id="dueDate"
+          class="flex-1 p-2 rounded-lg text-black">
+      </div>
+
+      <div class="flex gap-2">
+        <input id="taskInput" type="text" placeholder="Add a task..."
+          class="flex-[2] p-2 rounded-lg text-black">
+
+        <select id="categorySelect" class="flex-1 p-2 rounded-lg text-black">
+          <option>Work</option>
+          <option>Personal</option>
+          <option>Study</option>
+        </select>
+
+        <button onclick="addTask()"
+          class="bg-orange-500 px-4 rounded-lg hover:bg-orange-600">
+          Add
+        </button>
+      </div>
+
+    </div>
+
+    <!-- SEARCH -->
+    <input id="searchInput" type="text" placeholder="🔍 Search tasks..."
+      class="w-full mb-4 p-2 rounded-lg text-black">
+
+    <!-- FILTER -->
+    <div class="flex gap-2 mb-4 justify-center">
+      <button onclick="setFilter('All')" class="filter-btn">All</button>
+      <button onclick="setFilter('Work')" class="filter-btn">Work</button>
+      <button onclick="setFilter('Personal')" class="filter-btn">Personal</button>
+      <button onclick="setFilter('Study')" class="filter-btn">Study</button>
+    </div>
+
+    <!-- PROGRESS -->
+    <div class="mb-3">
+      <div class="h-2 bg-white/20 rounded-full overflow-hidden">
+        <div id="progressBar"
+          class="h-full bg-gradient-to-r from-orange-400 to-orange-600"></div>
+      </div>
+      <p id="progressText" class="text-xs text-center mt-1">0% done</p>
+    </div>
+
+    <!-- EMPTY -->
+    <p id="emptyState" class="text-center text-gray-400 hidden">
+      🚀 No tasks yet
+    </p>
+
+    <!-- TASK LIST -->
+    <ul id="taskList" class="space-y-3"></ul>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
